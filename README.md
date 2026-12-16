@@ -15,8 +15,8 @@ Use it for startup discovery, competitor watch, lead generation, investment sour
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Indie Hackers Product API](#indie-hackers-product-api) | `/v2/indiehackers/product` | 1 | Fetch one Indie Hackers product, including tagline, website, revenue, founders, and milestones. |
-| [Indie Hackers Search API](#indie-hackers-search-api) | `/v2/indiehackers/search` | 1 | Search Indie Hackers products by keyword or slug, or list the public product directory. |
+| [Indie Hackers Product API](#indie-hackers-product-api) | `/v2/indiehackers/product` | 100 | Fetch one Indie Hackers product, including tagline, website, revenue, founders, and milestones. |
+| [Indie Hackers Search API](#indie-hackers-search-api) | `/v2/indiehackers/search` | 100 | Search Indie Hackers products by keyword or slug, or list the public product directory. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Fetch one Indie Hackers product, including tagline, website, revenue, founders, and milestones.
 
-`GET | POST https://api.piloterr.com/v2/indiehackers/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/indiehackers/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -323,7 +323,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Indie Hackers products by keyword or slug, or list the public product directory.
 
-`GET | POST https://api.piloterr.com/v2/indiehackers/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/indiehackers/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -503,7 +503,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/indiehackers/product` **1**, `/v2/indiehackers/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/indiehackers/product` **100**, `/v2/indiehackers/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Indie Hackers API return?
 
