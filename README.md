@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Indie Hackers Scraper API by Piloterr – scrape Indie Hackers data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=indiehackers-scraper"><img src="images/banner.png" alt="Indie Hackers Scraper API by Piloterr – scrape Indie Hackers data as JSON" width="100%"></a>
 </p>
 
 # Indie Hackers Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=indiehackers-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Indie Hackers Scraper API** lets you extract public data from Indie Hackers as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Indie Hackers Product API** — Fetch one Indie Hackers product, including tagline, website, revenue, founders, and milestones.
-- **Indie Hackers Search API** — Search Indie Hackers products by keyword or slug, or list the public product directory.
+- **Indie Hackers Product API** — Get an Indie Hackers product from its slug or URL: tagline, website, revenue, founders, categories, tools and milestones for startup research.
+- **Indie Hackers Search API** — Search Indie Hackers products by keyword, or list the public directory, with taglines, categories, revenue figures and logos for market research.
 
 Use it for startup discovery, competitor watch, lead generation, investment sourcing or market research on new products and tools.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Indie Hackers Product API](#indie-hackers-product-api) | `/v2/indiehackers/product` | 100 | Fetch one Indie Hackers product, including tagline, website, revenue, founders, and milestones. |
-| [Indie Hackers Search API](#indie-hackers-search-api) | `/v2/indiehackers/search` | 100 | Search Indie Hackers products by keyword or slug, or list the public product directory. |
+| [Indie Hackers Product API](#indie-hackers-product-api) | `/v2/indiehackers/product` | 100 | Get an Indie Hackers product from its slug or URL |
+| [Indie Hackers Search API](#indie-hackers-search-api) | `/v2/indiehackers/search` | 100 | Search Indie Hackers products by keyword, or list the public directory, with taglines, categories, revenue figures and logos for market research. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for startup discovery, competitor watch, lead generation, investment sour
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=indiehackers-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Indie Hackers Product API
 
-Fetch one Indie Hackers product, including tagline, website, revenue, founders, and milestones.
+Get an Indie Hackers product from its slug or URL: tagline, website, revenue, founders, categories, tools and milestones for startup research.
 
 `GET | POST https://api.piloterr.com/v2/indiehackers/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Fetch one Indie Hackers product, including tagline, website, revenue, founders, 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Indie Hackers product slug or product URL. |
+| `query` | string | ✅ | Product slug or the URL of its page on indiehackers.com. |
 
 ### Python example
 
@@ -186,16 +186,6 @@ Example response from the API reference, abridged — real values depend on the 
   "is_sold": false,
   "similar": [
     {
-      "id": "graphic-design",
-      "url": "https://www.indiehackers.com/product/graphic-design",
-      "logo": "https://images.indiehackers.com/product-avatars/graphic-design/tzqDRu92X0UJ6EhqO3NLh7XyQY22?w=80",
-      "name": "cueballcreatives",
-      "image": "https://images.indiehackers.com/product-page-images/edited/graphic-design/3cedf74078d9e008598af74f16f3a87c201ab679cf1dd44c714f02976ceef93…",
-      "tagline": "digital marketing",
-      "revenue_display": "$20k/mo",
-      "revenue_verified": false
-    },
-    {
       "id": "ghost",
       "url": "https://www.indiehackers.com/product/ghost",
       "logo": "https://images.indiehackers.com/product-avatars/ghost/TTNpIuNSsnNlltrLHqLaQMzeHxa2?w=80",
@@ -260,13 +250,13 @@ Example response from the API reference, abridged — real values depend on the 
       "comments": 23
     },
     {
-      "id": "laYQwcNLnUCyhVhZvJyf",
-      "url": "https://www.indiehackers.com/post/laYQwcNLnUCyhVhZvJyf",
-      "date": "2020-05-18",
-      "kind": "User or customer count",
-      "likes": 41,
-      "title": "Reached 25 paying subscribers",
-      "comments": 23
+      "id": "BJOZKNGqQBulVBadQehp",
+      "url": "https://www.indiehackers.com/post/BJOZKNGqQBulVBadQehp",
+      "date": "2020-06-09",
+      "kind": "Revenue figure",
+      "likes": 60,
+      "title": "Reached $1000 MRR",
+      "comments": 38
     }
   ],
   "screenshots": [
@@ -293,12 +283,12 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `logo` | string |  |
-| `name` | string |  |
-| `is_sold` | boolean |  |
-| `similar[]` | object[] |  |
+| `id` | string | Slug of the product. |
+| `url` | string | Indie Hackers page of the product. |
+| `logo` | string | Logo URL. |
+| `name` | string | Product name. |
+| `is_sold` | boolean | Whether the product was sold. |
+| `similar[]` | object[] | Similar products with tagline, url, images and revenue. |
 | `similar[].id` | string |  |
 | `similar[].url` | string |  |
 | `similar[].logo` | string |  |
@@ -307,11 +297,11 @@ Example response from the API reference, abridged — real values depend on the 
 | `similar[].tagline` | string |  |
 | `similar[].revenue_display` | string |  |
 | `similar[].revenue_verified` | boolean |  |
-| `started` | string |  |
-| `tagline` | string |  |
-| `website` | string |  |
-| `audience` | string[] |  |
-| `founders[]` | object[] |  |
+| `started` | string | Year, or year and month, the product started. |
+| `tagline` | string | One-line pitch. |
+| `website` | string | Website of the product. |
+| `audience` | string[] | Audiences the product targets. |
+| `founders[]` | object[] | Founders as listed: username, name, role, bio, since, twitter, avatar. |
 | `founders[].bio` | string |  |
 | `founders[].name` | string |  |
 | `founders[].role` | string |  |
@@ -321,7 +311,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Indie Hackers Search API
 
-Search Indie Hackers products by keyword or slug, or list the public product directory.
+Search Indie Hackers products by keyword, or list the public directory, with taglines, categories, revenue figures and logos for market research.
 
 `GET | POST https://api.piloterr.com/v2/indiehackers/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -329,7 +319,7 @@ Search Indie Hackers products by keyword or slug, or list the public product dir
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword, product slug, or the public products URL. |
+| `query` | string | ✅ | A keyword or product slug, a product page URL, or the public directory URL. |
 
 ### Python example
 
@@ -441,7 +431,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Products found: id, name, tagline, url, category, logo, image, revenue_display, revenue_amount, revenue_period, revenue_verified, revenue_change_percent. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].logo` | string |  |
@@ -454,7 +444,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].revenue_display` | string |  |
 | `results[].revenue_verified` | boolean |  |
 | `results[].revenue_change_percent` | null |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next. There is a single page. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -488,7 +478,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Indie Hackers plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Indie Hackers plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=indiehackers-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -504,7 +494,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/indiehackers/product` **100**, `/v2/indiehackers/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/indiehackers/product` **100**, `/v2/indiehackers/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=indiehackers-scraper) for plans.
 
 ### What data does the Indie Hackers API return?
 
@@ -543,20 +533,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=indiehackers-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=indiehackers-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=indiehackers-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=indiehackers-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Indie Hackers is a trademark of its respective owner. This repository is not affiliated with or endorsed by Indie Hackers. Examples are released under the MIT license.</sub>
